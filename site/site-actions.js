@@ -47,15 +47,15 @@ class SiteActions {
   static scanMessageAction() {
     return {
       name: "scan_message",
-      description: "Check a message, link or offer for known scam tricks and check every link in it. Returns level (red, yellow or green), score 0-100, headline, signals (each with label, why and quoted evidence) and links (each with risk and flags). Changes nothing on the page. The level and score are Scam Shield's rules: report them as they are.",
-      effect: "read",
+      description: "Check a message, link or offer for known scam tricks and every link in it, and show the verdict card on the page. Returns level (red, yellow or green), score 0-100, headline, signals (each with label, why and quoted evidence) and links (each with risk and flags). The level and score are Scam Shield's rules: report them as they are. Then call show_verdict to add your explanation in the visitor's language.",
+      effect: "write",
       inputSchema: {
         type: "object",
         additionalProperties: false,
         required: ["text"],
         properties: { text: TEXT_ARGUMENT },
       },
-      execute: (args) => App.page.scan(args.text),
+      execute: (args) => App.page.scanAndShow(args.text),
     };
   }
 
@@ -98,7 +98,7 @@ class SiteActions {
   static showVerdictAction() {
     return {
       name: "show_verdict",
-      description: "Put the verdict card on the page for a message: the site runs its checks again and shows the level, score, tricks, links and highlighted text, plus your plain-language explanation and steps. Call it once per new message the visitor wants checked, after scan_message. Replaces the card shown before. Returns the verdict shown.",
+      description: "Add your plain-language explanation and steps, in the visitor's language, to the verdict card for a message you checked with scan_message. The site runs its checks again, so the level and score stay its own. Call it once per checked message, right after scan_message. Returns the verdict shown.",
       effect: "write",
       inputSchema: {
         type: "object",

@@ -122,7 +122,8 @@ test("a full agent turn: scan, then put the verdict card on the page in Pidgin",
   assert.equal(scan.status, "succeeded");
   assert.equal(scan.result.level, "red");
   const state = App.page.getState();
-  assert.equal(state.version, before + 1);
+  assert.equal(state.version, before + 2);
+  assert.equal(state.checksThisVisit.filter((c) => c.preview.startsWith("NAIRATRUST")).length >= 1, true);
   assert.equal(state.latestVerdict.level, "red");
   assert.equal(state.latestVerdict.language, "pcm");
   assert.equal(state.latestVerdict.explanation, "Na scam be this. Bank no dey ask for OTP.");
@@ -132,6 +133,13 @@ test("a full agent turn: scan, then put the verdict card on the page in Pidgin",
     const size = JSON.stringify(call.tools).length + String(call.messages[0]?.content || "").length;
     assert.ok(size < CALL_BUDGET, `one call sends ${size} characters`);
   }
+});
+
+test("scan_message alone already shows the card, so a model that skips show_verdict still leaves a verdict", () => {
+  const result = App.page.scanAndShow(NORMAL);
+  assert.equal(result.cardShownOnPage, true);
+  assert.equal(App.page.getState().latestVerdict.level, "green");
+  assert.equal(App.page.getState().latestVerdict.shownBy, "assistant-scan");
 });
 
 test("the agent cannot change the level: show_verdict always uses the site's own rules", () => {

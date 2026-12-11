@@ -117,6 +117,21 @@ class ShieldPage {
   }
 
   /**
+   * Check a message and show the verdict card at once, with the page's own English
+   * explanation. The assistant then adds its explanation with showVerdict.
+   *
+   * :param text: The text to check.
+   * :return: The engine's report and the new version, or a refusal.
+   */
+  scanAndShow(text) {
+    const shown = this.showVerdict({ text: text, language: "en", source: "assistant-scan" });
+    if (!shown.ok) {
+      return shown;
+    }
+    return { ok: true, version: shown.version, cardShownOnPage: true, ...ShieldEngine.analyze(text) };
+  }
+
+  /**
    * Check only the links in a text, without changing the page.
    *
    * :param text: Text with one or more links.
@@ -175,6 +190,7 @@ class ShieldPage {
       return { ok: false, reason: `Give at most ${LIMITS.steps} steps of up to ${LIMITS.step} characters each.`, field: "steps" };
     }
     const report = ShieldEngine.analyze(text);
+    const previous = this.latest;
     this.latest = {
       text: String(text),
       report: report,
@@ -187,6 +203,10 @@ class ShieldPage {
     this.language = language;
     this.input().value = String(text);
     this.version += 1;
+    const sameCheck = previous && previous.text === String(text) && previous.source === "assistant-scan";
+    if (sameCheck) {
+      this.history.shift();
+    }
     this.history.unshift({
       level: report.level,
       score: report.score,
@@ -337,7 +357,7 @@ class ShieldPage {
 
     const talk = Dom.el("div", "plain-talk");
     const langName = SiteData.LANGUAGES.find((l) => l.code === language)?.name || "English";
-    talk.append(Dom.el("p", "eyebrow", source === "page" ? "In plain words" : `In plain words · ${langName} · written by the agents`));
+    talk.append(Dom.el("p", "eyebrow", source === "assistant" ? `In plain words · ${langName} · written by the agents` : "In plain words"));
     talk.append(Dom.el("p", "plain-text", explanation));
     body.append(talk);
 
