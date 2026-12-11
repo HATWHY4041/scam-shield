@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "scam_shield",
+      "front_man": "scam_shield",
+      "aliases": [
+        "scam_shield"
+      ],
+      "url": "scam_shield"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

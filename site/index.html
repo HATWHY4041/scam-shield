@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Scam Shield: paste a suspicious message, link or offer and a team of AI agents in your browser checks it for scam tricks. Other agent websites can ask it too.">
+    <title>Scam Shield · Check it before you trust it</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Scam Shield home">
+        <svg class="logo" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2 4 9v17c0 13.5 8.6 23.6 20 28 11.4-4.4 20-14.5 20-28V9L24 2Z" fill="#1b3bd1"/><path d="M24 8 10 13v13c0 10 6 17.7 14 21.3V8Z" fill="#3b5bff"/><path d="m15.5 28 6 6 11-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Scam<b>Shield</b></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#check">Check</a>
+        <a href="#assistant">Ask the agents</a>
+        <a href="#recover">Got scammed?</a>
+        <a href="#for-agents">For agent sites</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">An open agentic website · AI agents run in your browser</p>
+        <h1 id="hero-title">Paste it <span class="hl">before</span> you pay it.</h1>
+        <p id="about-line" class="lede">Scam Shield checks a suspicious message, link or offer for the tricks scammers use, like fake bank alerts, crypto "double your money" giveaways and pay-to-work jobs, and tells you in plain words what to do. It explains in English, Pidgin, Yoruba, Hausa, Igbo or French.</p>
+      </section>
+
+      <section id="check" class="check" aria-labelledby="check-title">
+        <form id="check-form" class="check-card">
+          <h2 id="check-title" class="visually-hidden">Check a message</h2>
+          <label for="message-input">Paste the message, link or offer</label>
+          <textarea id="message-input" name="text" rows="6" maxlength="6000" placeholder="e.g. Dear customer, your account has been suspended. Verify your BVN at…"></textarea>
+          <div class="row">
+            <div id="example-chips" class="chips" aria-label="Try an example"><span class="chips-label">Try:</span></div>
+            <div class="actions">
+              <button type="button" id="clear-button" class="ghost">Clear</button>
+              <button type="submit" id="check-button" class="primary">Check it</button>
+            </div>
+          </div>
+          <p id="check-status" class="visually-hidden" role="status"></p>
+          <p class="tip">Quick check runs on this page with no AI. For an explanation in your language and follow-up questions, <a href="#assistant">ask the agents</a>.</p>
+        </form>
+
+        <section id="verdict" class="verdict" aria-labelledby="verdict-title" hidden>
+          <h2 id="verdict-title" class="visually-hidden">Verdict</h2>
+          <div id="verdict-body"></div>
+        </section>
+
+        <section class="history" aria-labelledby="history-title">
+          <h2 id="history-title">Checks this visit</h2>
+          <p id="history-empty" class="muted">Nothing checked yet. Results stay in this tab only.</p>
+          <ul id="history-list"></ul>
+        </section>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="assistant-intro">
+          <p class="eyebrow">The agent network</p>
+          <h2 id="assistant-heading">Ask the Scam Shield agents</h2>
+          <p>Paste anything into the chat and say which language you want. The <b>Shield</b> agent checks it and puts the verdict on this page, the <b>Link Inspector</b> takes apart suspicious links, and the <b>Recovery Coach</b> tells you what to do if you already paid or shared a code.</p>
+          <ul class="agent-chips" aria-label="Agents in this network">
+            <li><span>🛡️</span> Shield</li>
+            <li><span>🔗</span> Link Inspector</li>
+            <li><span>🧭</span> Recovery Coach</li>
+          </ul>
+          <p id="privacy-line" class="assistant-note">The agents run in your browser. Your messages and what they read on this page go only to the AI provider you choose in the settings below, using your own key. Scam Shield has no server and keeps nothing.</p>
+        </div>
+        <p id="assistant-status" role="status">Connecting the agents… If this message stays, they could not load. The quick check above still works.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="recover" class="recover" aria-labelledby="recover-title">
+        <p class="eyebrow">Already too late?</p>
+        <h2 id="recover-title">What to do if you already got scammed</h2>
+        <p>Pick what happened. Acting in the first hour matters most.</p>
+        <div id="situations" class="situations"></div>
+        <div id="recovery-steps" class="recovery-steps" hidden></div>
+      </section>
+
+      <section id="for-agents" class="for-agents" aria-labelledby="for-agents-title">
+        <p class="eyebrow">A safety layer for the agentic web</p>
+        <h2 id="for-agents-title">Other agent websites can ask Scam Shield</h2>
+        <p id="agents-line">Any open agentic website can add Scam Shield to its own agent network. Before its agent pays, follows a link or trusts an offer, it can ask Scam Shield to check it. The check runs in the visitor's browser with Scam Shield's own rules, after the visitor agrees.</p>
+        <div class="code-grid">
+          <div>
+            <h3>1 · Add the network URL to your agent's tools</h3>
+            <pre><code id="network-url-snippet">"tools": ["https://&lt;scam-shield-site&gt;/scam_shield"]</code></pre>
+          </div>
+          <div>
+            <h3>2 · Allow its origin in your manifest</h3>
+            <pre><code>"allowed_peers": ["https://&lt;scam-shield-site&gt;"]</code></pre>
+          </div>
+        </div>
+        <p>Shared with every site: <code>scan_message</code>, <code>inspect_links</code> and <code>get_recovery_steps</code>. They read only the text they are given and change nothing. Public files: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="scam_shield.network.json">scam_shield.network.json</a> · <a href="links.json">links.json</a></p>
+        <p id="limits" class="muted">What Scam Shield can't do: it never opens links, it can't look up phone numbers, bank accounts or wallet addresses, it can't block senders, report to the police or get money back, and it can't prove that anything is safe. It only spots known warning signs.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Scam Shield · open source · built for the Open Agentic Web Challenge. Example messages use made-up brands.</p>
+    </footer>
+  </body>
+</html>

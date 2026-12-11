@@ -1,0 +1,84 @@
+{
+  "brand": "Scam Shield",
+  "networks": [
+    {
+      "name": "scam_shield",
+      "front_man": "scam_shield",
+      "hocon": "./scam_shield.network.json",
+      "description": "Paste a suspicious message, link or offer and Scam Shield's agents will check it for scam tricks and tell you what to do, in your language.",
+      "tags": [
+        "agentified-website",
+        "safety",
+        "scam-detection",
+        "phishing",
+        "social-good"
+      ],
+      "sample_queries": [
+        "Is this a scam? 'Your account has been suspended. Verify your BVN at nairatrust-secure-verify.xyz/login within 24 hours.'",
+        "Check this in Pidgin: Send 0.5 ETH and receive DOUBLE back, 100% guaranteed. bit.ly/kobo-claim-eth",
+        "Is paypa1.com/signin a real PayPal link?",
+        "I already sent my OTP to someone who said they were from my bank. What do I do? Answer in Yoruba.",
+        "Can you check this phone number and block it for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Scam Shield calls no other sites. Other agent sites may call its network and use its shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scam_shield",
+    "front_man": "scam_shield",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b3bd1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scam_shield",
+        "front_man": "scam_shield",
+        "aliases": [
+          "scam_shield"
+        ],
+        "url": "scam_shield"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shield_state",
+      "scan_message",
+      "inspect_links",
+      "get_recovery_steps",
+      "show_verdict",
+      "show_recovery_guide"
+    ]
+  }
+}
