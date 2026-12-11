@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="KoboSend demo: a made-up payment app whose agent asks Scam Shield, another agent website, before you pay a request.">
+    <title>KoboSend demo · Asks Scam Shield before you pay</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand"><span class="coin">K</span><span>Kobo<b>Send</b></span></span>
+      <span class="demo-tag">DEMO · no real money</span>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Two agent websites working together</p>
+        <h1>Got a payment request?<br><span>Ask before you pay.</span></h1>
+        <p id="about-line" class="lede">KoboSend is a made-up payment app. Its assistant can't judge scams by itself, so it asks <a id="shield-link" href="https://scam-shield-livid-one.vercel.app/">Scam Shield</a>, a separate agent website, to check a request. Scam Shield's agents run right here in your browser after you agree.</p>
+      </section>
+      <div class="layout">
+        <section class="wallet" aria-labelledby="inbox-title">
+          <div class="balance-card">
+            <span>Demo balance</span>
+            <strong id="balance">₦0</strong>
+          </div>
+          <h2 id="inbox-title">Payment requests</h2>
+          <ul id="requests" class="requests"></ul>
+        </section>
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Kobo Assistant</h2>
+          <p>Try: <q>Is the first request a scam?</q> or <q>Check all my requests with Scam Shield.</q></p>
+          <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings, with your own key. Before anything is sent to Scam Shield, you agree on a card.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this stays, it could not load. The page still works.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>⚙ AI model settings</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>KoboSend is a demo for the Open Agentic Web Challenge. All names and requests are made up. No money moves.</footer>
+  </body>
+</html>

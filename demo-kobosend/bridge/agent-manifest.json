@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "kobosend"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

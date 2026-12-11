@@ -1,0 +1,80 @@
+{
+  "brand": "Kobo Assistant",
+  "networks": [
+    {
+      "name": "kobosend",
+      "front_man": "kobo_assistant",
+      "hocon": "./kobosend.network.json",
+      "description": "Read your demo payment requests and ask Scam Shield, a separate agent website, to check one before you pay.",
+      "tags": [
+        "agentified-website",
+        "demo",
+        "payments"
+      ],
+      "sample_queries": [
+        "Is the first request a scam?",
+        "Check all my requests with Scam Shield.",
+        "Which request is safe to pay?",
+        "Pay Amaka for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://scam-shield-livid-one.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Scam Shield, the partner site in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kobosend",
+    "front_man": "kobo_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6d28d9"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kobosend",
+        "front_man": "kobo_assistant",
+        "aliases": [
+          "kobosend",
+          "kobo_assistant"
+        ],
+        "url": "kobosend"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_inbox",
+      "show_scam_check"
+    ]
+  }
+}

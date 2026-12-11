@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kobosend",
+      "front_man": "kobo_assistant",
+      "aliases": [
+        "kobosend",
+        "kobo_assistant"
+      ],
+      "url": "kobosend"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
